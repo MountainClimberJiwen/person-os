@@ -10,6 +10,7 @@ from actions.review import weekly_review
 from functions.collisions import find_collisions
 from functions.content import recommend_content_ideas
 from functions.insights import goal_health_check, insight_ready_to_publish
+from functions.recommendations import recommend_output_action
 
 app = FastAPI(title="PersonOS API", version="0.1.0")
 
@@ -134,3 +135,11 @@ def api_health_check():
 def api_insight_ready(insight_id: str):
     ok, reason = insight_ready_to_publish(insight_id)
     return {"ready": ok, "reason": reason}
+
+
+@app.get("/insight/{insight_id}/recommend")
+def api_recommend_output(insight_id: str):
+    result = recommend_output_action(insight_id)
+    if "error" in result:
+        raise HTTPException(status_code=404, detail=result["error"])
+    return result

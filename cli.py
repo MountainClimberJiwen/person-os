@@ -19,6 +19,7 @@ from actions.review import weekly_review
 from actions.produce import create_content, create_product
 from functions.collisions import find_collisions
 from functions.content import recommend_content_ideas
+from functions.recommendations import recommend_output_action
 
 
 # ─── 辅助 ─────────────────────────────────────────────
@@ -89,6 +90,11 @@ def cmd_review(_args):
 
 def cmd_ideas(args):
     result = recommend_content_ideas(audience_id=args.audience_id)
+    _print_json(result)
+
+
+def cmd_recommend(args):
+    result = recommend_output_action(args.insight_id)
     _print_json(result)
 
 
@@ -385,6 +391,11 @@ def main():
     p_ideas = sub.add_parser("ideas", help="推荐内容选题")
     p_ideas.add_argument("--audience-id", default=None)
     p_ideas.set_defaults(func=cmd_ideas)
+
+    # recommend action
+    p_rec = sub.add_parser("recommend", help="基于 Insight 推荐最合适的输出行动")
+    p_rec.add_argument("insight_id", help="Insight ID")
+    p_rec.set_defaults(func=cmd_recommend)
 
     # create content
     p_content = sub.add_parser("create-content", help="基于 Insight 创建内容草稿")

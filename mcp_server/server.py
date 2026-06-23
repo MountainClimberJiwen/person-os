@@ -13,6 +13,7 @@ from actions.review import weekly_review
 from functions.collisions import find_collisions
 from functions.content import recommend_content_ideas
 from functions.insights import goal_health_check
+from functions.recommendations import recommend_output_action
 
 mcp = FastMCP("personos")
 
@@ -63,6 +64,12 @@ def tool_find_collisions(min_energy: int = 5) -> List[dict]:
 def tool_recommend_content(audience_id: Optional[str] = None) -> List[dict]:
     """基于成熟 Insight 和受众痛点，推荐内容选题。"""
     return recommend_content_ideas(audience_id)
+
+
+@mcp.tool()
+def tool_recommend_output_action(insight_id: str) -> dict:
+    """基于一个 Insight 推荐最合适的输出行动（内容/产品/概念/继续研究）。"""
+    return recommend_output_action(insight_id)
 
 
 @mcp.tool()

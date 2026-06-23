@@ -92,6 +92,9 @@ python cli.py collisions
 python cli.py review
 python cli.py ideas
 
+# 基于 Insight 推荐最合适的输出行动
+python cli.py recommend <insight-id>
+
 # 列出数据
 python cli.py list thoughts --limit 10
 python cli.py list signals
@@ -141,7 +144,29 @@ python mcp_server/server.py
 1. **捕捉 < 3 秒**：手动输入也足够简单，CLI 一行命令完成。
 2. **处理延后**：原始想法先入库，后续再结晶、评分、碰撞。
 3. **碰撞产生洞察**：系统主动发现 Thought 与 Signal 的语义相似与张力。
-4. **LLM 辅助而非替代**：标题生成、角度建议、内容草稿由 Kimi 辅助。
+4. **LLM 辅助而非替代**：标题生成、角度建议、内容草稿、输出行动推荐由 Kimi 辅助。
+
+## 输出行动推荐
+
+针对每个 Insight，系统可以调用 Kimi 分析其证据、受众匹配度和现有产出，推荐最合适的下一步：
+
+- `content`：写成文章/帖子/视频等
+- `product`：包装成产品/课程/工具
+- `concept`：沉淀为可教授的概念
+- `research`：证据不足，继续收集 Signal/Thought
+- `wait`：暂时搁置
+
+CLI 用法：
+
+```bash
+python cli.py recommend <insight-id>
+```
+
+API 用法：
+
+```bash
+GET /insight/{insight_id}/recommend
+```
 
 ---
 
